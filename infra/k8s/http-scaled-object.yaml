@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: merry-rajat-8b0f76eed7-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-d9e513-coll-bfcbdcf7dbbe443ea72db2a52956e5e3/ # e.g. /infallible-naveen-... merry-rajat-8b0f76eed7/
+  scaleTargetRef:
+    name: merry-rajat-8b0f76eed7-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: merry-rajat-8b0f76eed7-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 120 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

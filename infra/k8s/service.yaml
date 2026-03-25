@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: merry-rajat-8b0f76eed7-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: merry-rajat-8b0f76eed7
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
